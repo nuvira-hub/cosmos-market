@@ -1,0 +1,47 @@
+{
+  "minVersion": "0.16.0",
+  "cosmos-installer": {
+    "post-install": [
+      {
+        "type": "info",
+        "name": "statusPage",
+        "label": "Open http://<this server's address>:21116 to see the address to enter in the NuviraHub apps (Settings, Server). Forward port 21116, UDP and TCP, on your router to reach your computers from outside your home network. Back up the {ServiceName}-data volume: it holds the server's identity, which the apps pin."
+      }
+    ],
+    "translation": {
+      "it": {
+        "post-install.statusPage.label": "Apri http://<indirizzo di questo server>:21116 per vedere l'indirizzo da inserire nelle app NuviraHub (Impostazioni, Server). Inoltra la porta 21116, UDP e TCP, sul router per raggiungere i computer da fuori casa. Salva nei backup il volume {ServiceName}-data: contiene l'identità del server, che le app memorizzano."
+      },
+      "fr": {
+        "post-install.statusPage.label": "Ouvre http://<adresse de ce serveur>:21116 pour voir l'adresse à saisir dans les applications NuviraHub (Paramètres, Serveur). Redirige le port 21116, UDP et TCP, sur ton routeur pour joindre tes ordinateurs depuis l'extérieur. Sauvegarde le volume {ServiceName}-data : il contient l'identité du serveur, que les applications mémorisent."
+      },
+      "de": {
+        "post-install.statusPage.label": "Öffne http://<Adresse dieses Servers>:21116, um die Adresse zu sehen, die du in den NuviraHub-Apps einträgst (Einstellungen, Server). Leite Port 21116, UDP und TCP, am Router weiter, um deine Computer von außerhalb zu erreichen. Sichere das Volume {ServiceName}-data: Es enthält die Identität des Servers, die sich die Apps merken."
+      },
+      "es": {
+        "post-install.statusPage.label": "Abre http://<dirección de este servidor>:21116 para ver la dirección que hay que poner en las apps NuviraHub (Ajustes, Servidor). Redirige el puerto 21116, UDP y TCP, en el router para llegar a tus ordenadores desde fuera de casa. Guarda en las copias de seguridad el volumen {ServiceName}-data: contiene la identidad del servidor, que las apps memorizan."
+      }
+    }
+  },
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/nuvira-hub/nuvira-server:0.99.1",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "labels": {
+        "cosmos-icon": "https://nuvira-hub.github.io/cosmos-market/servapps/NuviraHub/icon.png"
+      },
+      "ports": [
+        "21116:21116/udp",
+        "21116:21116/tcp"
+      ],
+      "volumes": [
+        {
+          "source": "{ServiceName}-data",
+          "target": "/data",
+          "type": "volume"
+        }
+      ]
+    }
+  }
+}

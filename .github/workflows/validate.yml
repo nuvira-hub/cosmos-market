@@ -1,0 +1,34 @@
+name: Validate
+
+# Checks every servapp with the validator of the official Cosmos market
+# (description.json, template rendering, images and architectures, icon URLs).
+# It is downloaded at a pinned commit and not copied into this repository.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VALIDATOR_COMMIT: 26c6e1c3aa059f6f5fdf4185afdeea2df4bc3490
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Get the validator
+        run: |
+          mkdir -p .validator
+          curl -fsSL -o .validator/validate-servapps.js \
+            "https://raw.githubusercontent.com/azukaar/cosmos-servapps-official/${VALIDATOR_COMMIT}/.github/scripts/validate-servapps.js"
+          npm install --no-save whiskers@0.4.0
+      - run: node .validator/validate-servapps.js
+      - run: node index.js
