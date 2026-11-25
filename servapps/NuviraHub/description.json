@@ -4,7 +4,7 @@
   "longDescription": "<p>NuviraHub is an open-source remote desktop app for Windows, macOS and Linux. This app runs your own NuviraHub server: the apps on your computers sign in to it to find each other, connect directly when they can, and relay the session through it when they cannot. No account is needed.</p><p>After installing it, open http://&lt;this server's address&gt;:21116: the page shows the address to enter in the NuviraHub apps (Settings, Server), the port to forward on your router to reach your computers from outside your home network, and what to back up.</p><p>The apps for your computers are at <a href=\"https://nuvirahub.dev/en/download/\">nuvirahub.dev</a>.</p>",
   "tags": ["remote desktop", "remote access", "remote support", "network"],
   "repository": "https://github.com/nuvira-hub/nuvira",
-  "image": "ghcr.io/nuvira-hub/nuvira-server:0.99.1",
+  "image": "ghcr.io/nuvira-hub/nuvira-server:0.99.2",
   "supported_architectures": ["amd64", "arm64"],
   "translation": {
     "it": {
